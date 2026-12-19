@@ -218,6 +218,12 @@ New and updated decks follow lecture 06; lecture 01 was aligned to it.
 - Audience questions use `::: {.discussion-callout}`; speaker notes use
   `::: {.notes}` (no empty notes blocks).
 - Every image has `fig-alt` (see below); check spelling before committing.
+- YouTube embeds: include `assets/html/youtube-file-fallback.html` in
+  `include-after-body`. YouTube rejects embeds without a Referer (error 153),
+  and a deck opened from disk (`file://`) cannot send one; the include swaps
+  the players for "Watch on YouTube" cards there and leaves them alone when
+  served over http(s). Give the iframes
+  `referrerpolicy="strict-origin-when-cross-origin"` as well.
 
 ## Accessibility defaults for decks and animations
 

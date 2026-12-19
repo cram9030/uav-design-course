@@ -389,6 +389,41 @@ $presentation-font-size-root: 32px;
   border: 0;
 }
 
+// Stand-in for a YouTube embed when the deck is opened from disk (see
+// assets/html/youtube-file-fallback.html): fills the same 16:9 box with
+// the video's thumbnail and a "Watch on YouTube" label linking out.
+.video-wrap .video-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #1f2a36;
+  text-decoration: none;
+}
+.video-wrap .video-fallback img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  object-fit: cover;
+}
+.video-wrap .video-fallback-label {
+  position: relative;
+  margin: 0 0 1.2em;
+  padding: 0.35em 0.9em;
+  border-radius: 6px;
+  background: rgba(204, 0, 0, 0.92);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.75em;
+}
+
 /* Bulleted list + free-form photo collage board: a text list on the
    left, tiles positioned freely (not a stacked grid) on the right via
    each tile's own top/left/width/height percentages — the same idiom

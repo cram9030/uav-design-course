@@ -6,9 +6,13 @@ format:
   revealjs:
     footer: "Introduction to UAV Design"
     css: styles.css
-    # The UAV taxonomy slide shows its embedded explorer as a full-window
-    # overlay with its own prev/next buttons (see the file).
-    include-after-body: code/taxonomy-overlay.html
+    include-after-body:
+      # The UAV taxonomy slide shows its embedded explorer as a full-window
+      # overlay with its own prev/next buttons (see the file).
+      - code/taxonomy-overlay.html
+      # Opened from disk, YouTube refuses the embeds (error 153: no referrer
+      # without an origin); swap them for "Watch on YouTube" cards.
+      - ../../assets/html/youtube-file-fallback.html
     # Pinch-zoom back on; no slide transitions under "reduce motion".
     include-in-header:
       - ../../assets/html/a11y.html

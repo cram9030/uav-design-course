@@ -1,0 +1,36 @@
+<!-- YouTube embeds when the deck is opened from disk (include-after-body).
+  YouTube refuses embedded players whose page sends no Referer header and
+  shows "Error 153: Video player configuration error". A page opened via
+  file:// has no origin, so the browser cannot send one, whatever the
+  iframe's referrerpolicy says. Served over http(s) (quarto preview, a
+  local server, the published site) the embed works and this does nothing.
+  From disk it swaps every YouTube iframe for a card that opens the video
+  on youtube.com in a new tab (thumbnail when online, title always).
+  Styles: .video-fallback in styles/custom.scss. -->
+<script>
+(function () {
+  if (location.protocol !== "file:") return;
+  document.querySelectorAll('iframe[src*="youtube.com/embed/"], iframe[src*="youtube-nocookie.com/embed/"]').forEach(function (f) {
+    var url = new URL(f.getAttribute("src"));
+    var id = url.pathname.split("/").pop();
+    var start = url.searchParams.get("start");
+    var watch = "https://www.youtube.com/watch?v=" + encodeURIComponent(id) + (start ? "&t=" + encodeURIComponent(start) + "s" : "");
+    var a = document.createElement("a");
+    a.className = "video-fallback";
+    a.href = watch;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.setAttribute("aria-label", "Watch on YouTube: " + (f.title || "video"));
+    var img = document.createElement("img");
+    img.src = "https://i.ytimg.com/vi/" + encodeURIComponent(id) + "/hqdefault.jpg";
+    img.alt = "";
+    img.onerror = function () { img.remove(); };
+    var label = document.createElement("span");
+    label.className = "video-fallback-label";
+    label.textContent = "\u25B6 Watch on YouTube" + (f.title ? ": " + f.title : "");
+    a.appendChild(img);
+    a.appendChild(label);
+    f.replaceWith(a);
+  });
+})();
+</script>
