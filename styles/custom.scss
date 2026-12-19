@@ -227,16 +227,9 @@ $presentation-font-size-root: 32px;
   line-height: 1.25;
   // Overrides the border-left the general `.reveal .callout` admonition
   // rule above (same "callout" class, so it matches too) would otherwise
-  // leak in at a fixed blue — tied to --callout-line-color so it recolors
-  // together with the dashed leader line below.
+  // leak in at a fixed blue — tied to --callout-line-color so each callout
+  // can match its shape's colour.
   border-left: 5px solid var(--callout-line-color, $link-color);
-}
-
-.frame-overlay .callout::after {
-  content: "";
-  position: absolute;
-  width: 1.5em;
-  border-top: 2px dashed var(--callout-line-color, rgba(255, 255, 255, 0.7));
 }
 
 /* keep fragment shapes hidden/faded the same way text fragments are */
@@ -667,7 +660,9 @@ $presentation-font-size-root: 32px;
 .compare-wrap .compare-img {
   width: var(--compare-img-width, 50%);
   max-height: var(--compare-img-height, 42px);
-  object-fit: cover;
+  // cover crops to the box; set --compare-img-fit: contain on a slide whose
+  // photos must show the whole subject (e.g. lecture 01's Skydio line-up).
+  object-fit: var(--compare-img-fit, cover);
   border-radius: 4px;
   margin-bottom: 0.25em;
 }
