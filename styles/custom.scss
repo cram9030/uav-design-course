@@ -865,3 +865,46 @@ $presentation-font-size-root: 32px;
 .reveal .anim-step {
   display: none;
 }
+
+// ---------------------------------------------------------------------
+// Slide text conventions (first written for lecture 06, shared so every
+// lecture captions, credits and cites the same way).
+// ---------------------------------------------------------------------
+
+// Takeaway line under a slide's content, inside the slide (the deck
+// footer stays the lecture title). On a .frame-row-slide /
+// .frame-wrap-slide it sits after the photo container, which shrinks to
+// make room:  ::: {.slide-footer-note} ... :::
+.slide-footer-note {
+  margin-top: 0.4em;
+  text-align: center;
+  font-weight: 600;
+  color: #1b3a5c;
+}
+
+// One-line source credit or usage hint pinned to the slide's bottom-right
+// corner, outside the flow so it never pushes content down. Full entries
+// go on the lecture's References slide:  ::: {.slide-source} ... :::
+.reveal .slides section .slide-source {
+  position: absolute;
+  right: 0;
+  // Inside the 50px band .frame-wrap-slide / .frame-row-slide keep free
+  // below their photos, and clear of the slide number in the corner.
+  bottom: 1.9em;
+  font-size: 0.38em;
+  color: #6b7b8c;
+  margin: 0;
+}
+.reveal .slides section .slide-source p { margin: 0; }
+
+// References slide: compact list.  ::: {.references-list} - ... :::
+.references-list ul { font-size: 0.74em; line-height: 1.25; }
+.references-list li { margin-bottom: 0.25em; }
+.references-list a { word-break: break-all; }
+
+// Long URL shown as link text: put <wbr> after each "/" in the text so it
+// breaks at path separators; overflow-wrap is only a fallback so it can
+// never run past the slide edge.  [https://…](https://…){.url-wrap}
+.reveal a.url-wrap {
+  overflow-wrap: anywhere;
+}

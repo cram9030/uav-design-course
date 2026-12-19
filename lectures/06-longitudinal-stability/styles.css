@@ -23,14 +23,6 @@
   display: block;
 }
 
-/* Footer-style takeaway line (Neutral Equilibrium slide). */
-.slide-footer-note {
-  margin-top: 0.4em;
-  text-align: center;
-  font-weight: 600;
-  color: #1b3a5c;
-}
-
 /* Text-heavy slide ("What about Static Stability?") whose quoted wording
    is kept verbatim: shrink body text a step below the deck-wide 1.35em
    so it clears the footer without cutting words. */
@@ -113,28 +105,4 @@
    touching the rest of the slide: ::: {.eq-fit style="--eq-scale: 0.8em;"} */
 .eq-fit {
   font-size: var(--eq-scale, 0.85em);
-}
-
-/* One-line source credit pinned to a slide's bottom-right corner, outside
-   the flow so it never pushes content down. Full entries: References. */
-.reveal .slides section .slide-source {
-  position: absolute;
-  right: 0;
-  bottom: 2.6em;       /* clear of the slide number in the corner */
-  font-size: 0.38em;
-  color: #6b7b8c;
-  margin: 0;
-}
-.reveal .slides section .slide-source p { margin: 0; }
-
-/* References slide: compact hanging list. */
-.references-list ul { font-size: 0.74em; line-height: 1.25; }
-.references-list li { margin-bottom: 0.25em; }
-.references-list a { word-break: break-all; }
-
-/* Long URLs (the Introduction's slide link): the link text carries <wbr>
-   after each "/", so it breaks at path separators; overflow-wrap is only a
-   fallback so it can never run past the slide edge. */
-.reveal a.url-wrap {
-  overflow-wrap: anywhere;
 }

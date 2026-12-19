@@ -203,6 +203,22 @@ name to `fontDir`; and font tables must be defined before their range files
 font's `Main.js` first). Verify with the network blocked: no
 "[Math Processing Error]" and no requests.
 
+## Deck conventions (lecture 06 is the reference)
+
+New and updated decks follow lecture 06; lecture 01 was aligned to it.
+- Front matter: `author: "Dr. Nick Cramer"`, `footer:` = the lecture title
+  (no per-lecture subtitle), long scripts in an include file referenced from
+  YAML with a one-line comment, not inline `text: |` blocks.
+- Keep the deck footer constant: no per-slide `::: {.footer}` captions.
+  A takeaway or explanation goes in `::: {.slide-footer-note}` inside the
+  slide (add `.smaller` to the heading if it is long); a credit or usage hint
+  goes in `::: {.slide-source}` (bottom-right corner); full sources go on a
+  closing `## References` slide in `::: {.references-list}`. All three
+  styles live in `styles/custom.scss`.
+- Audience questions use `::: {.discussion-callout}`; speaker notes use
+  `::: {.notes}` (no empty notes blocks).
+- Every image has `fig-alt` (see below); check spelling before committing.
+
 ## Accessibility defaults for decks and animations
 
 - `assets/html/a11y.html` (deck `include-in-header`) re-enables pinch-zoom,
